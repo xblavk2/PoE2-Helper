@@ -6,13 +6,14 @@
 
 ![Fahrplan mit dem nächsten Schritt und dem zuletzt geprüften Item](docs/roadmap-de.png)
 
-## Herunterladen
+## So startest du
 
-1. **PoE2-Helfer-win-x64.zip** aus der [neuesten Version](../../releases/latest) laden und entpacken. Windows 10 oder 11, sonst brauchst du nichts.
-2. **PoE2-Helfer.exe** starten. Der Helfer öffnet sich im Browser und stellt ein paar kurze Fragen.
-3. Das Spiel auf **Englisch** und auf **Windowed Fullscreen** stellen (Options, Interface und Graphics).
+1. [Python 3.12 oder neuer](https://www.python.org/downloads/) unter Windows 10 oder 11 installieren. Mehr brauchst du nicht.
+2. Auf dieser Seite auf **Code**, dann **Download ZIP** klicken und die Datei entpacken.
+3. **start.bat** doppelklicken. Der Helfer öffnet sich im Browser und stellt ein paar kurze Fragen.
+4. Das Spiel auf **Englisch** und auf **Windowed Fullscreen** stellen (Options, Interface und Graphics).
 
-**Windows zeigt eine Warnung?** Das Programm ist neu und nicht signiert, deshalb kennt SmartScreen es noch nicht. Klick auf „Weitere Informationen“, dann „Trotzdem ausführen“. Ist unter Windows 11 die „Intelligente App-Steuerung“ an, kann sie unsignierte Programme ganz blockieren; dann hilft nur der [Start aus dem Quellcode](#aus-dem-quellcode-starten). Jede Version baut GitHub aus genau dem Code, der hier steht. Prüfen kannst du das mit der Prüfsumme in `SHA256SUMS.txt` oder mit `gh attestation verify PoE2-Helfer-win-x64.zip --repo <besitzer>/<projekt>`.
+Eine fertige Windows-Version, die kein Python braucht, ist in Arbeit.
 
 ## Was er macht
 
@@ -43,13 +44,13 @@ Der Helfer hält sich an die Regeln aus der [Entwickler-Dokumentation](https://w
 
 ## Was er liest und sendet
 
-Alles bleibt auf deinem PC, im Ordner `%LOCALAPPDATA%\PoE2-Helfer`. Es gibt kein Konto, keine Nutzungsstatistik und keinen Server von uns. Verbindungen gibt es nur zu:
+Alles bleibt auf deinem PC, im Ordner `daten` neben dem Programm. Es gibt kein Konto, keine Nutzungsstatistik und keinen Server von uns. Verbindungen gibt es nur zu:
 
 | Adresse | Wofür | Wann |
 |---|---|---|
 | `web.poecdn.com` | stündliche Kurse und Namen der Ligen | etwa zweimal am Tag, und stündlich, wenn du Währung prüfst |
 | `raw.githubusercontent.com` | nach neuen Spieldaten sehen; einmal die Symbole des Skillbaums | beim Start; geladen wird erst nach deinem Klick |
-| `api.github.com` | Gibt es eine neue Version? | einmal am Tag, abschaltbar |
+| `api.github.com` | Gibt es eine neue Version? | einmal am Tag in der fertigen Version, abschaltbar |
 | die Build-Seite, deren Link du einfügst | dein Import | nur beim Import |
 
 Die Seite im Browser kommt von deinem eigenen PC (`127.0.0.1`) und lädt nichts aus dem Internet.
@@ -64,9 +65,7 @@ Die Seite im Browser kommt von deinem eigenen PC (`127.0.0.1`) und lädt nichts 
 
 **Etwas ist falsch oder fehlt?** Bitte [melde es hier](../../issues/new/choose), auf Deutsch oder Englisch.
 
-## Aus dem Quellcode starten
-
-Du brauchst nur [Python 3.12 oder neuer](https://www.python.org/downloads/). Code herunterladen und `start.bat` starten oder `python app.py` ausführen. Deine Daten liegen dann daneben im Ordner `daten`.
+## Mithelfen
 
 Du willst mithelfen? Siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
