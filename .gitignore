@@ -1,0 +1,19 @@
+# eigene Daten des Helfers
+daten/
+# vom Bau erzeugt
+helfer/data/repo.txt
+version_info.txt
+build/
+dist/
+out/
+*.spec
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# Betriebssystem und Editoren
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

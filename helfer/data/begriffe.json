@@ -1,0 +1,242 @@
+[
+ {
+  "t": "Skill Gem",
+  "d": "Ein Edelstein, der dir eine Fähigkeit gibt.",
+  "g": "Skills",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Uncut Skill Gem",
+  "d": "Ein Rohling. Rechtsklick, dann suchst du dir daraus einen Skill aus oder hebst einen vorhandenen auf diese Stufe.",
+  "g": "Skills",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Support Gem",
+  "d": "Verändert einen Skill, zum Beispiel mehr Schaden oder mehr Geschosse. Steckt in den Sockeln des Skills.",
+  "g": "Skills",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Spirit",
+  "d": "Ein festes Budget für Dauer-Buffs und Diener. Jeder davon belegt einen Teil, solange er an ist.",
+  "g": "Skills",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Uncut Spirit Gem",
+  "d": "Rohling für einen Dauer-Buff, eine Aura oder einen Diener.",
+  "g": "Skills",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Jeweller's Orb",
+  "d": "Gibt einem Skill mehr Plätze für Supports: Lesser 3, Greater 4, Perfect 5.",
+  "g": "Skills",
+  "ab": "Akt 3"
+ },
+ {
+  "t": "Buff / Aura",
+  "d": "Verstärkung, die dauerhaft wirkt, bis du sie ausschaltest.",
+  "g": "Skills",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "DPS",
+  "d": "Schaden pro Sekunde. Bei Waffen die wichtigste Zahl für alle, die mit der Waffe zuschlagen oder schießen.",
+  "g": "Items",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Mod",
+  "d": "Eine Zeile mit einem Wert auf einem Item, zum Beispiel +40 Leben.",
+  "g": "Items",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Rare / Magic / Unique",
+  "d": "Seltenheit: Magic ist blau, Rare gelb, Unique orange.",
+  "g": "Items",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Rune",
+  "d": "Kommt in einen Sockel von Waffe oder Rüstung und gibt einen festen Bonus.",
+  "g": "Items",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Flask",
+  "d": "Trank für Leben oder Mana. Füllt sich durch Kills und in der Stadt wieder auf.",
+  "g": "Items",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Charm",
+  "d": "Wirkt von allein, wenn du ihn brauchst, zum Beispiel beim Einfrieren. Gehört an den Gürtel.",
+  "g": "Items",
+  "ab": "Akt 2"
+ },
+ {
+  "t": "Item Level",
+  "d": "Bestimmt, wie gut die Mods werden können. Höher ist besser, beim Tragen aber egal.",
+  "g": "Items",
+  "ab": "Maps"
+ },
+ {
+  "t": "Prefix / Suffix",
+  "d": "Ein gelbes Item hat höchstens 3 Prefixe (oft Leben, Schaden) und 3 Suffixe (oft Resistenzen).",
+  "g": "Items",
+  "ab": "Maps"
+ },
+ {
+  "t": "Salvage",
+  "d": "Items an der Werkbank zerlegen. Lohnt sich bei Teilen mit Sockeln oder Qualität.",
+  "g": "Items",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Disenchant",
+  "d": "Beim Händler in Splitter umwandeln. 10 Splitter ergeben einen Orb.",
+  "g": "Items",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Corrupted",
+  "d": "Mit einem Vaal Orb verändert. Danach lässt sich das Teil kaum noch bearbeiten.",
+  "g": "Items",
+  "ab": "Maps"
+ },
+ {
+  "t": "Resistenz",
+  "d": "Senkt Schaden durch Feuer, Kälte, Blitz oder Chaos. Mehr als 75 % geht normalerweise nicht.",
+  "g": "Überleben",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Armour",
+  "d": "Rüstung. Hilft gegen viele kleine körperliche Treffer.",
+  "g": "Überleben",
+  "ab": "Akt 2"
+ },
+ {
+  "t": "Evasion",
+  "d": "Chance, dass Treffer ganz danebengehen.",
+  "g": "Überleben",
+  "ab": "Akt 2"
+ },
+ {
+  "t": "Energy Shield",
+  "d": "Schild über deinem Leben. Lädt sich nach ein paar Sekunden ohne Treffer wieder auf.",
+  "g": "Überleben",
+  "ab": "Akt 2"
+ },
+ {
+  "t": "Dodge Roll",
+  "d": "Ausweichrolle. Damit entgehst du den großen Schlägen der Bosse.",
+  "g": "Überleben",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Passive Tree",
+  "d": "Der große Skillbaum. Pro Level setzt du einen Punkt. Bleib in der Nähe und nimm die größeren Knoten.",
+  "g": "Charakter",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Weapon Set",
+  "d": "Du hast zwei Waffen-Sätze. Manche Punkte im Baum können je Satz anders gesetzt werden. Am Anfang egal.",
+  "g": "Charakter",
+  "ab": "Akt 3"
+ },
+ {
+  "t": "Ascendancy",
+  "d": "Unterklasse mit 8 starken Punkten. Du bekommst sie in vier Prüfungen (Trials).",
+  "g": "Charakter",
+  "ab": "Akt 2"
+ },
+ {
+  "t": "Honour",
+  "d": "Zweite Lebensleiste in der Prüfung der Sekhemas. Ist sie leer, ist der Versuch vorbei.",
+  "g": "Charakter",
+  "ab": "Akt 2"
+ },
+ {
+  "t": "Respec",
+  "d": "Punkte zurücknehmen. Kostet Gold, beim Hooded One.",
+  "g": "Charakter",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Gold",
+  "d": "Für Händler, Respec und Gebühren. Lässt sich nicht an andere Spieler geben.",
+  "g": "Handel",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Currency",
+  "d": "Orbs. Damit verbesserst du Items und bezahlst andere Spieler.",
+  "g": "Handel",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Exalted / Divine Orb",
+  "d": "Die übliche Währung zwischen Spielern. Divine ist deutlich mehr wert.",
+  "g": "Handel",
+  "ab": "Akt 4"
+ },
+ {
+  "t": "Instant Buyout",
+  "d": "Sofort kaufen, ohne den Verkäufer anzuschreiben.",
+  "g": "Handel",
+  "ab": "Akt 4"
+ },
+ {
+  "t": "League / Season",
+  "d": "Ein neuer Start für alle, etwa alle paar Monate. Danach wandern Charaktere nach Standard.",
+  "g": "Handel",
+  "ab": "Maps"
+ },
+ {
+  "t": "Waystone",
+  "d": "Schlüssel für eine Map. Das Tier sagt, wie schwer sie ist.",
+  "g": "Endgame",
+  "ab": "Maps"
+ },
+ {
+  "t": "Atlas",
+  "d": "Weltkarte nach der Kampagne, mit eigenem Skillbaum.",
+  "g": "Endgame",
+  "ab": "Maps"
+ },
+ {
+  "t": "Tablet",
+  "d": "Legst du zum Waystone dazu. Die Map bekommt mehr Inhalt.",
+  "g": "Endgame",
+  "ab": "Maps"
+ },
+ {
+  "t": "Build",
+  "d": "Der Plan für deinen Charakter: Skills, Baum und Ausrüstung, die zusammenpassen.",
+  "g": "Charakter",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Crowd Control (CC)",
+  "d": "Gegner einfrieren, betäuben oder verlangsamen.",
+  "g": "Überleben",
+  "ab": "Akt 2"
+ },
+ {
+  "t": "AoE",
+  "d": "Fläche: Der Skill trifft mehrere Gegner auf einmal.",
+  "g": "Skills",
+  "ab": "Akt 1"
+ },
+ {
+  "t": "Loot-Filter",
+  "d": "Blendet wertlose Items am Boden aus.",
+  "g": "Items",
+  "ab": "Akt 1"
+ }
+]

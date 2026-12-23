@@ -1,0 +1,6 @@
+Icons made by Lorc, Delapouite, Skoll, Carl Olsen and Sbed.
+Source:  https://game-icons.net (https://github.com/game-icons/icons)
+License: Creative Commons Attribution 3.0 Unported (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
+         Full text: https://creativecommons.org/licenses/by/3.0/legalcode
+
+Changes: background removed, merged into one SVG file (helfer/web/icons.svg), colours are set by the program.

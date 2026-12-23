@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>PoE2 Helfer</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="offline" class="offline" hidden>
+  Der Helfer läuft gerade nicht. Starte ihn neu, dann verbindet sich die Seite von selbst.
+</div>
+
+<header class="top">
+  <div class="who">
+    <div class="lvl" id="lvl" title="Level">–</div>
+    <div class="who-name" id="whoname">PoE2 Helfer</div>
+    <div class="lvl-btns" id="lvlbtns" hidden>
+      <button type="button" data-act="bump_level" data-delta="-1" aria-label="Level runter"><svg class="ic" aria-hidden="true"><use href="/icons.svg#u-minus"/></svg></button>
+      <button type="button" data-act="bump_level" data-delta="1" aria-label="Level hoch"><svg class="ic" aria-hidden="true"><use href="/icons.svg#u-plus"/></svg></button>
+    </div>
+    <div class="who-sub"><span id="buildname"></span><span class="lvl-src" id="lvlsrc"></span><span class="zone" id="zone"></span></div>
+  </div>
+  <div class="res" id="res" aria-label="Resistenzen"></div>
+  <dl class="stats" id="stats"></dl>
+  <p class="topnote" id="topnote" hidden></p>
+  <div class="top-actions">
+    <button type="button" class="icon" id="btn-settings" aria-label="Einstellungen" title="Einstellungen"><svg class="ic" aria-hidden="true"><use href="/icons.svg#u-settings"/></svg></button>
+  </div>
+</header>
+
+<div id="xp" class="xp" hidden></div>
+<div id="hkfail" class="hkfail" hidden></div>
+<section id="notices" class="notices" hidden aria-live="polite"></section>
+<section id="season" class="season" hidden aria-live="polite"></section>
+<div id="message" class="message" hidden></div>
+
+<main class="layout" id="layout">
+  <nav class="rail" role="tablist" aria-label="Bereiche" id="tabs">
+    <div class="rail-g" role="presentation">
+      <button role="tab" data-tab="fahrplan"><svg class="ic" aria-hidden="true"><use href="/icons.svg#fahrplan"/></svg><span>Fahrplan</span></button>
+      <button role="tab" data-tab="overview"><svg class="ic" aria-hidden="true"><use href="/icons.svg#overview"/></svg><span>Übersicht</span></button>
+    </div>
+    <div class="rail-g" role="presentation">
+      <button role="tab" data-tab="gear"><svg class="ic" aria-hidden="true"><use href="/icons.svg#gear"/></svg><span>Gear</span></button>
+      <button role="tab" data-tab="tree"><svg class="ic" aria-hidden="true"><use href="/icons.svg#tree"/></svg><span>Baum</span></button>
+      <button role="tab" data-tab="crafting"><svg class="ic" aria-hidden="true"><use href="/icons.svg#crafting"/></svg><span>Crafting</span></button>
+    </div>
+    <div class="rail-g" role="presentation">
+      <button role="tab" data-tab="maps"><svg class="ic" aria-hidden="true"><use href="/icons.svg#maps"/></svg><span>Maps</span></button>
+      <button role="tab" data-tab="bosses"><svg class="ic" aria-hidden="true"><use href="/icons.svg#kampagne"/></svg><span>Kampagne</span></button>
+    </div>
+    <div class="rail-g" role="presentation">
+      <button role="tab" data-tab="markt"><svg class="ic" aria-hidden="true"><use href="/icons.svg#markt"/></svg><span>Markt</span><span class="badge" id="tab-markt-badge" hidden></span></button>
+      <button role="tab" data-tab="suche"><svg class="ic" aria-hidden="true"><use href="/icons.svg#suche"/></svg><span>Suche</span></button>
+    </div>
+    <div class="rail-g" role="presentation">
+      <button role="tab" data-tab="begriffe"><svg class="ic" aria-hidden="true"><use href="/icons.svg#begriffe"/></svg><span>Begriffe</span></button>
+    </div>
+    <button type="button" class="rail-more" id="tab-more" data-act="show_all" title="Preise, Crafting, Skillbaum, Maps und Suchtexte einblenden" hidden><svg class="ic" aria-hidden="true"><use href="/icons.svg#u-eye"/></svg><span>Alles zeigen</span></button>
+  </nav>
+  <section class="col-main">
+    <div id="panel" class="panel" role="tabpanel"></div>
+  </section>
+  <aside class="col-item" aria-label="Zuletzt geprüftes Item">
+    <article id="item" class="tooltip empty"></article>
+    <section id="craft" class="craft" hidden aria-label="Crafting"></section>
+    <details class="paste" id="paste">
+      <summary class="sec"><svg class="ic" aria-hidden="true"><use href="/icons.svg#u-clipboard-paste"/></svg><span class="sec-t">Item-Text einfügen</span></summary>
+      <p class="muted small">Für Items von der Trade-Seite oder aus dem Chat: im Spiel mit Strg+Alt+C kopieren und hier einfügen.</p>
+      <textarea id="paste-text" rows="6" spellcheck="false" placeholder="Item Class: Bows&#10;Rarity: Rare&#10;…"></textarea>
+      <div class="row">
+        <button type="button" id="btn-eval">Bewerten</button>
+        <button type="button" id="btn-save" class="ghost">Als getragen speichern</button>
+      </div>
+    </details>
+    <ul class="hk" id="hkinfo" aria-label="Tasten"></ul>
+  </aside>
+</main>
+
+<dialog id="settings" class="settings">
+  <form method="dialog" id="settings-form">
+    <h2>Einstellungen</h2>
+    <fieldset>
+      <legend><svg class="ic" aria-hidden="true"><use href="/icons.svg#kampagne"/></svg>Spielweise und Season</legend>
+      <div class="set-row"><span>Spielweise</span><span id="set-style"></span><button type="button" class="ghost small" data-act="setup_open">Ändern</button></div>
+      <label class="check"><input type="checkbox" name="einsteiger"> Einfache Ansicht: nur der nächste Schritt, Gear, Kampagne und Begriffe</label>
+      <label>Liga <select name="league" id="set-league"></select></label>
+      <p class="muted small" id="set-league-info"></p>
+      <div class="set-row"><span>Spieldaten</span><span id="set-data" class="set-data"></span></div>
+      <div id="set-season" class="set-season"></div>
+    </fieldset>
+    <fieldset>
+      <legend><svg class="ic" aria-hidden="true"><use href="/icons.svg#spielzeit"/></svg>Tasten</legend>
+      <label>Item bewerten <input name="hotkey_evaluate" autocomplete="off"></label>
+      <label>Als getragen speichern <input name="hotkey_save" autocomplete="off"></label>
+      <label>Helfer im Browser öffnen <input name="hotkey_toggle" autocomplete="off"></label>
+      <label>Fahrplan zeigen <input name="hotkey_plan" autocomplete="off"></label>
+      <p class="muted small">Schreibweise z. B. ctrl+d, ctrl+alt+d oder f3. Die Tasten wirken nur, solange Path of Exile 2 im Vordergrund ist.</p>
+      <label class="check"><input type="checkbox" name="advanced_copy"> Erweiterte Kopie (Strg+Alt+C) – nötig für Prefix, Suffix und Stufen im Crafting-Teil</label>
+    </fieldset>
+    <fieldset>
+      <legend><svg class="ic" aria-hidden="true"><use href="/icons.svg#item"/></svg>Fenster im Spiel</legend>
+      <label class="check"><input type="checkbox" name="overlay_popup"> Bei Strg+D Preis und Urteil neben dem Inventar zeigen</label>
+      <label>Anzeige
+        <select name="overlay_mode">
+          <option value="auto">Ausrüstung und Waystones groß, alles andere klein</option>
+          <option value="small">Immer nur kleines Preisschild</option>
+          <option value="full">Immer das große Fenster</option>
+        </select>
+      </label>
+      <label>Größe <input name="overlay_scale" type="range" min="0.8" max="1.6" step="0.05"></label>
+      <p class="muted small">Schließt sich, wenn du die Maus wegbewegst. Mit gedrückter Strg-Taste hineinfahren, dann bleibt es offen.
+        Esc schließt es. Das Spiel muss im Modus „Windowed Fullscreen“ laufen.</p>
+      <div class="row"><button type="button" class="ghost small" data-act="show_overlay">Jetzt zeigen (zum Ausprobieren)</button></div>
+      <label class="check"><input type="checkbox" name="chat_macros"> Chat-Tasten: eine Taste schickt einen Chat-Befehl</label>
+      <label>Ins Versteck (/hideout) <input name="macro_hideout" autocomplete="off" placeholder="f5"></label>
+      <label>Zur Charakterauswahl (/exit) <input name="macro_exit" autocomplete="off" placeholder="f9"></label>
+      <p class="muted small">Ein Tastendruck schickt genau eine Chat-Zeile. Nur aktiv, solange das Spiel vorne ist.</p>
+    </fieldset>
+    <fieldset>
+      <legend><svg class="ic" aria-hidden="true"><use href="/icons.svg#maps"/></svg>Spiel</legend>
+      <label>Pfad zur Client.txt <input name="log_path" placeholder="leer = automatisch suchen"></label>
+      <p class="muted small" id="log-found"></p>
+      <label>Level ohne Log <input name="manual_level" type="number" min="1" max="100"></label>
+    </fieldset>
+    <fieldset>
+      <legend><svg class="ic" aria-hidden="true"><use href="/icons.svg#u-settings"/></svg>Anzeige</legend>
+      <label>Sprache
+        <select name="sprache">
+          <option value="">Wie Windows</option>
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <label>Schriftgröße <input name="web_scale" type="range" min="0.8" max="1.6" step="0.05"></label>
+      <label class="check"><input type="checkbox" name="sound"> Hinweiston bei neuen Hinweisen</label>
+      <label class="check"><input type="checkbox" name="price_check"> Kurs zum geprüften Item zeigen (Currency Exchange von Grinding Gear Games)</label>
+      <label class="check"><input type="checkbox" name="update_check"> Einmal am Tag nachsehen, ob es eine neue Version gibt (GitHub)</label>
+      <label class="check"><input type="checkbox" name="open_browser"> Beim Start den Browser öffnen</label>
+      <label class="check"><input type="checkbox" name="autostart"> Mit Windows starten (im Hintergrund, Symbol unten rechts)</label>
+      <label>Port <input name="web_port" type="number" min="1024" max="65535"></label>
+    </fieldset>
+    <p class="muted small">This product isn't affiliated with or endorsed by Grinding Gear Games in any way. Der Helfer liest nur die Log-Datei des Spiels und bei Tastendruck einmal den kopierten Item-Text.</p>
+    <p class="muted small">Symbole: <a href="https://game-icons.net" target="_blank" rel="noopener noreferrer">game-icons.net</a> (CC BY 3.0) und Lucide (ISC).</p>
+    <p class="muted small" id="set-version"></p>
+    <div class="row end">
+      <button type="button" class="danger ghost" id="btn-quit">Helfer beenden</button>
+      <span class="grow"></span>
+      <button value="cancel" class="ghost">Abbrechen</button>
+      <button value="save" id="btn-settings-save">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="setup" class="setup" aria-label="Start-Assistent"></dialog>
+<div id="term-tip" class="term-tip" role="tooltip" hidden></div>
+
+<dialog id="importdlg" class="importdlg" aria-labelledby="imp-title">
+  <form method="dialog" id="import-form">
+    <h2 id="imp-title">Ziel-Baum importieren</h2>
+    <p class="muted small">Der Helfer plant dann dein Umskillen auf diesen Baum, zeigt die Gems und kann ihn als
+      Build-Planner-Datei speichern, damit du ihn im Spiel am Passivbaum siehst.</p>
+    <fieldset>
+      <legend><svg class="ic" aria-hidden="true"><use href="/icons.svg#u-save"/></svg>Build-Datei aus einem Guide</legend>
+      <p class="muted small">Viele Guides bieten eine Datei für den Build Planner im Spiel an. Lade sie herunter und leg sie in diesen Ordner:</p>
+      <p class="muted small" id="imp-dir"></p>
+      <div class="row" style="margin-top:0"><button type="button" class="ghost" id="imp-scan">Neu durchsuchen</button></div>
+      <div id="imp-files" class="imp-list"></div>
+    </fieldset>
+    <fieldset>
+      <legend><svg class="ic" aria-hidden="true"><use href="/icons.svg#tree"/></svg>Path of Building</legend>
+      <label for="imp-text">PoB-Code oder Link</label>
+      <textarea id="imp-text" rows="4" spellcheck="false"
+        placeholder="Link von pob.codes, pobb.in oder maxroll.gg einfügen, oder den Code selbst"></textarea>
+      <div class="row"><button type="button" id="imp-go">Importieren</button><span class="muted small" id="imp-status" role="status"></span></div>
+    </fieldset>
+    <div class="row">
+      <span class="grow"></span>
+      <button value="close" class="ghost">Schließen</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="treeview" class="treeview" aria-labelledby="tv-title">
+  <div class="tv-head">
+    <h2 id="tv-title">Skillbaum</h2>
+    <div class="tv-variants" role="radiogroup" aria-label="Variante des Ziel-Baums" id="tv-variants"></div>
+    <span class="grow"></span>
+    <span class="tv-counts" id="tv-counts"></span>
+    <button type="button" class="icon" id="tv-close" aria-label="Skillbaum schließen" title="Schließen (Esc)"><svg class="ic" aria-hidden="true"><use href="/icons.svg#u-x"/></svg></button>
+  </div>
+  <div class="tv-body">
+    <div class="tv-map" id="tv-map">
+      <canvas id="tv-canvas" role="img" aria-label="Passivbaum mit deinen Punkten und den nächsten Schritten zum Ziel-Baum"></canvas>
+      <div class="tv-nav" id="tv-nav" hidden aria-live="polite"></div>
+      <div class="tv-zoom">
+        <button type="button" id="tv-in" aria-label="Hineinzoomen">+</button>
+        <button type="button" id="tv-out" aria-label="Herauszoomen">−</button>
+        <button type="button" id="tv-fit" aria-label="Auf den Ziel-Baum zoomen">⤢</button>
+      </div>
+      <ul class="tv-legend" id="tv-legend"></ul>
+      <div class="tv-tip" id="tv-tip" hidden></div>
+    </div>
+    <aside class="tv-side" id="tv-side"></aside>
+  </div>
+</dialog>
+
+<script src="/sprache.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

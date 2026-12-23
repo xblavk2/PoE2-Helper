@@ -1,0 +1,662 @@
+{
+ "version": "23.12.2026",
+ "phases": [
+  {
+   "id": "start",
+   "act": 0,
+   "title": "Bevor es losgeht",
+   "note": "Fünf Minuten, die dir später viel ersparen.",
+   "steps": [
+    {
+     "id": "log",
+     "kind": "task",
+     "title": "Spiel auf Englisch stellen",
+     "slot": "buch",
+     "why": "Der Helfer erkennt Items und Gebiete nur mit englischen Texten. Guides und Handel sind auch auf Englisch.",
+     "how": [
+      "Im Spiel: Options, dann die Sprache auf English stellen und neu starten.",
+      "Willst du beim Deutschen bleiben, funktionieren hier nur Fahrplan und Begriffe."
+     ],
+     "done_if": {
+      "log_level": 2
+     }
+    },
+    {
+     "id": "filter",
+     "kind": "task",
+     "title": "Loot-Filter einstellen",
+     "slot": "suche",
+     "why": "Er blendet Wertloses aus und hebt Gutes hervor. Ohne Filter liegt später alles voll mit Text.",
+     "how": [
+      "Auf pathofexile.com bei Item Filter einem Filter für Path of Exile 2 folgen. NeverSink ist der bekannteste, für den Anfang reicht die lockerste Stufe.",
+      "Im Spiel unter Options, Game den Filter auswählen."
+     ]
+    },
+    {
+     "id": "ersterkampf",
+     "kind": "task",
+     "title": "Töte den ersten Boss am Strand",
+     "slot": "waffen",
+     "why": "So lernst du laufen, angreifen und ausweichen. Der Tod kostet in der Kampagne nichts außer dem Weg.",
+     "how": [
+      "Mit der Leertaste ausweichen, sobald der Boss ausholt.",
+      "Neuer Skill? Den Uncut Skill Gem mit Rechtsklick öffnen und auswählen."
+     ],
+     "done_if": {
+      "zone": "G1_2"
+     }
+    },
+    {
+     "id": "tasten",
+     "kind": "task",
+     "title": "Prüfe dein erstes Item mit Strg+D",
+     "slot": "suche",
+     "why": "Der Helfer sagt dir, ob ein Teil besser ist als das, was du trägst.",
+     "how": [
+      "Maus im Spiel über ein Item halten und Strg+D drücken.",
+      "Trägst du es, einmal Strg+Alt+D drücken. Dann merkt er es sich."
+     ],
+     "done_if": {
+      "gear": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "akt1",
+   "act": 1,
+   "title": "Akt 1: Clearfell",
+   "note": "Lerne deinen Hauptskill kennen und trag immer die beste Waffe, die du findest.",
+   "steps": [
+    {
+     "id": "beira",
+     "kind": "task",
+     "title": "Besiege Beira in Clearfell",
+     "slot": "level",
+     "why": "Du bekommst dauerhaft 10 % Kälteresistenz.",
+     "how": [
+      "Danach den Head of the Winter Wolf im Inventar mit Rechtsklick benutzen."
+     ],
+     "done_if": {
+      "reward": "Beira of the Rotten Pack"
+     }
+    },
+    {
+     "id": "waffe1",
+     "kind": "task",
+     "title": "Hol dir eine bessere Waffe",
+     "slot": "weapon",
+     "why": "Die Waffe bestimmt den Großteil deines Schadens. Nach jedem Level-up haben die Händler neue Ware.",
+     "how": [
+      "Händler in der Stadt ansehen, Maus über die Waffe, Strg+D.",
+      "Zauberer achten auf Zauberschaden und +Level statt auf die Schadenszahl."
+     ],
+     "done_if": {
+      "level": 8
+     }
+    },
+    {
+     "id": "crowbell",
+     "kind": "task",
+     "title": "Besiege The Crowbell",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum.",
+     "how": [
+      "Hunting Grounds. Danach das Buch benutzen."
+     ]
+    },
+    {
+     "id": "spirit1",
+     "kind": "task",
+     "title": "Besiege The King in the Mists",
+     "slot": "spirit",
+     "why": "Gibt 30 Spirit. Damit kannst du deinen ersten Dauer-Buff einschalten.",
+     "how": [
+      "Freythorn: erst 3 Rituale, dann der Boss.",
+      "Den Uncut Spirit Gem öffnen, einen Skill wählen und ihn danach einschalten."
+     ],
+     "done_if": {
+      "reward": "The King in the Mists"
+     }
+    },
+    {
+     "id": "laute",
+     "kind": "task",
+     "title": "Bring Una ihre Laute",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum.",
+     "how": [
+      "Die Laute liegt in einer Hütte in den Ogham Farmlands."
+     ]
+    },
+    {
+     "id": "candlemass",
+     "kind": "task",
+     "title": "Besiege Candlemass im Herrenhaus",
+     "slot": "life",
+     "why": "Gibt dauerhaft 20 Leben.",
+     "how": [
+      "Ogham Manor, vor dem Endboss."
+     ],
+     "done_if": {
+      "reward": "Candlemass, the Living Rite"
+     }
+    },
+    {
+     "id": "geonor",
+     "kind": "task",
+     "title": "Besiege Count Geonor",
+     "slot": "bosses",
+     "why": "Danach geht es in Akt 2.",
+     "how": [
+      "Er macht Kälteschaden: Ein Ring mit Kälteresistenz hilft sofort.",
+      "Zu schwer? Erst Waffe und Life Flask erneuern."
+     ],
+     "done_if": {
+      "act": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "akt2",
+   "act": 2,
+   "title": "Akt 2: Die Karawane",
+   "note": "Ab hier zieht dir das Spiel pro Akt 10 % Resistenz ab. Schau nach jedem Akt auf deine Werte.",
+   "steps": [
+    {
+     "id": "stiefel",
+     "kind": "task",
+     "title": "Trag Stiefel mit Movement Speed",
+     "slot": "boots",
+     "why": "Schneller laufen heißt weniger Treffer. Das ist auf Stiefeln der wichtigste Wert.",
+     "how": [
+      "10 % reichen am Anfang, ab Level 30 sind 20 % gut."
+     ],
+     "done_if": {
+      "gear_mod": [
+       "boots",
+       "increased Movement Speed"
+      ]
+     }
+    },
+    {
+     "id": "trial1",
+     "kind": "task",
+     "title": "Schaff die erste Aufstiegsprüfung",
+     "slot": "ascendancy",
+     "why": "Du wählst deine Unterklasse und bekommst 2 starke Punkte.",
+     "how": [
+      "Balbala in Traitor's Passage lässt den Schlüssel fallen.",
+      "Treffer kosten hier Honour. Ist sie leer, darfst du es noch einmal versuchen.",
+      "Zu schwer? Ein paar Level später wiederkommen."
+     ],
+     "done_if": {
+      "ascended": true
+     }
+    },
+    {
+     "id": "kabala",
+     "kind": "task",
+     "title": "Besiege Kabala in Keth",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum und ein Relikt für den nächsten Schritt.",
+     "how": []
+    },
+    {
+     "id": "charm",
+     "kind": "task",
+     "title": "Bring beide Relikte zum Altar",
+     "slot": "charm",
+     "why": "Gibt einen zweiten Platz für Charms.",
+     "how": [
+      "Kabala und die Bone Pits haben je ein Relikt. Der Altar steht im Valley of the Titans."
+     ],
+     "done_if": {
+      "reward": "Relic Altar"
+     }
+    },
+    {
+     "id": "brief",
+     "kind": "task",
+     "title": "Bring Shambrin den letzten Brief",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum.",
+     "how": [
+      "Der Final Letter liegt in Deshar."
+     ]
+    },
+    {
+     "id": "garukhan",
+     "kind": "task",
+     "title": "Klick den Schrein in den Spires an",
+     "slot": "level",
+     "why": "Gibt dauerhaft 10 % Blitzresistenz.",
+     "how": [
+      "The Spires of Deshar, Sisters of Garukhan."
+     ],
+     "done_if": {
+      "reward": "Sisters of Garukhan"
+     }
+    },
+    {
+     "id": "jamanra",
+     "kind": "task",
+     "title": "Besiege Jamanra",
+     "slot": "bosses",
+     "why": "Danach geht es in Akt 3.",
+     "how": [],
+     "done_if": {
+      "act": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "akt3",
+   "act": 3,
+   "title": "Akt 3: Die Dschungelstadt",
+   "note": "Bis hier zählt vor allem Schaden. Ab jetzt werden Leben und Resistenzen genauso wichtig.",
+   "steps": [
+    {
+     "id": "silverfist",
+     "kind": "task",
+     "title": "Besiege Mighty Silverfist",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum.",
+     "how": [
+      "Jungle Ruins."
+     ]
+    },
+    {
+     "id": "blackjaw",
+     "kind": "task",
+     "title": "Besiege Blackjaw",
+     "slot": "level",
+     "why": "Gibt dauerhaft 10 % Feuerresistenz.",
+     "how": [
+      "Jiquani's Machinarium."
+     ],
+     "done_if": {
+      "reward": "Blackjaw, the Remnant"
+     }
+    },
+    {
+     "id": "ignagduk",
+     "kind": "task",
+     "title": "Besiege Ignagduk im Moor",
+     "slot": "spirit",
+     "why": "Gibt noch einmal 30 Spirit.",
+     "how": [
+      "The Azak Bog. Sie macht Feuerschaden."
+     ],
+     "done_if": {
+      "reward": "Ignagduk, the Bog Witch"
+     }
+    },
+    {
+     "id": "trial2",
+     "kind": "task",
+     "title": "Schaff die zweite Aufstiegsprüfung",
+     "slot": "ascendancy",
+     "why": "Gibt 2 weitere Aufstiegspunkte.",
+     "how": [
+      "Xyclucian in den Chimeral Wetlands hat den Schlüssel.",
+      "Im Temple of Chaos vor jeder Runde einen Nachteil wählen, der dich wenig stört."
+     ]
+    },
+    {
+     "id": "sockel",
+     "kind": "task",
+     "title": "Gib deinem Hauptskill einen dritten Support",
+     "slot": "gem",
+     "why": "Ein weiterer Support bringt oft mehr Schaden als ein neues Item.",
+     "how": [
+      "Lesser Jeweller's Orb auf den Hauptskill anwenden."
+     ]
+    },
+    {
+     "id": "aggorat",
+     "kind": "task",
+     "title": "Opfere ein Herz in Aggorat",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum.",
+     "how": [
+      "Das Sacrificial Heart fallen Gegner in Aggorat, der Altar steht in derselben Zone."
+     ]
+    },
+    {
+     "id": "doryani",
+     "kind": "task",
+     "title": "Besiege Doryani",
+     "slot": "bosses",
+     "why": "Danach geht es in Akt 4.",
+     "how": [],
+     "done_if": {
+      "act": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "akt4",
+   "act": 4,
+   "title": "Akt 4: Die Inseln",
+   "note": "Die Reihenfolge der Inseln ist frei. Wird es zäh, nimm zuerst eine andere.",
+   "steps": [
+    {
+     "id": "res4",
+     "kind": "task",
+     "title": "Bring alle Resistenzen auf 60 %",
+     "slot": "schild",
+     "why": "Gegner machen jetzt viel Elementarschaden. Bei 75 % ist Schluss, mehr bringt nichts.",
+     "how": [
+      "Ringe, Gürtel und Stiefel tragen die meisten Resistenzen.",
+      "Oben in der Leiste siehst du, was dir fehlt."
+     ],
+     "done_if": {
+      "res": 60
+     }
+    },
+    {
+     "id": "hai",
+     "kind": "task",
+     "title": "Bring die Haifischflosse zurück",
+     "slot": "level",
+     "why": "Du wählst einen dauerhaften Bonus, zum Beispiel 30 % mehr Verteidigung.",
+     "how": [
+      "Whakapanu Island: The Great White One."
+     ]
+    },
+    {
+     "id": "nebel",
+     "kind": "task",
+     "title": "Beende die Quest Dark Mists",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum.",
+     "how": [
+      "Tujen in Kingsmarch, dann Journey's End."
+     ]
+    },
+    {
+     "id": "handel",
+     "kind": "task",
+     "title": "Schalte Versteck und Händlerin frei",
+     "slot": "kaufen",
+     "why": "Danach hast du ein eigenes Versteck und kannst mit anderen handeln.",
+     "how": [
+      "Quest Hostile Takeover bei Ange in Kingsmarch."
+     ]
+    },
+    {
+     "id": "halle",
+     "kind": "task",
+     "title": "Nimm die drei Prüfungen der Ahnen mit",
+     "slot": "schild",
+     "why": "Jede gibt 5 % Resistenz oder 5 Punkte auf ein Attribut.",
+     "how": [
+      "Halls of the Dead. Nimm die Resistenz, die dir fehlt."
+     ]
+    },
+    {
+     "id": "yama",
+     "kind": "task",
+     "title": "Besiege Yama the White",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum.",
+     "how": [
+      "Trial of the Ancestors."
+     ]
+    },
+    {
+     "id": "tavakai",
+     "kind": "task",
+     "title": "Besiege Tavakai",
+     "slot": "bosses",
+     "why": "Danach geht es in Akt 5.",
+     "how": [
+      "Er hat 3 Phasen und macht viel Kälteschaden."
+     ],
+     "done_if": {
+      "act": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "akt5",
+   "act": 5,
+   "title": "Akt 5: Oriath",
+   "note": "Der schwerste Abschnitt für viele Neue. Lieber einmal mehr das Gear erneuern.",
+   "steps": [
+    {
+     "id": "wasser",
+     "kind": "task",
+     "title": "Zerstör das Wasserrad in den Cisterns",
+     "slot": "life",
+     "why": "Gibt dauerhaft 5 % mehr Leben.",
+     "how": [
+      "Danach mit Elwynian reden."
+     ],
+     "done_if": {
+      "reward": "Mysterious Vial"
+     }
+    },
+    {
+     "id": "thrax",
+     "kind": "task",
+     "title": "Besiege Thrax in der Arena",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum.",
+     "how": [
+      "The Grand Arena, Quest Dear Veronica."
+     ]
+    },
+    {
+     "id": "blight",
+     "kind": "task",
+     "title": "Besiege den Boss der Blighted Crypt",
+     "slot": "spirit",
+     "why": "Gibt 40 Spirit, genug für einen weiteren Dauer-Buff.",
+     "how": [
+      "Der Eingang liegt in The Hallowed Tombs."
+     ],
+     "done_if": {
+      "reward": "Heart of the Blight"
+     }
+    },
+    {
+     "id": "armando",
+     "kind": "task",
+     "title": "Besiege Armando",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum.",
+     "how": [
+      "Den of Pleasure, die Tür ist in den Fallen Estates."
+     ]
+    },
+    {
+     "id": "lumerius",
+     "kind": "task",
+     "title": "Besiege Lumerius",
+     "slot": "bosses",
+     "why": "Danach geht es in Akt 6.",
+     "how": [
+      "Vorher Blitz- und Feuerresistenz hochziehen."
+     ],
+     "done_if": {
+      "act": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "akt6",
+   "act": 6,
+   "title": "Akt 6: Das Finale",
+   "note": "Drei Träume, dann zwei harte Bosse.",
+   "steps": [
+    {
+     "id": "res6",
+     "kind": "task",
+     "title": "Bring alle Resistenzen auf 75 %",
+     "slot": "schild",
+     "why": "Oriana und The Beast machen alle drei Elemente. 75 % ist das Maximum.",
+     "how": [
+      "Fehlt nur noch wenig, lohnt sich jetzt ein Teil von der Trade-Seite."
+     ],
+     "done_if": {
+      "res": 75
+     }
+    },
+    {
+     "id": "oriana",
+     "kind": "task",
+     "title": "Besiege Oriana",
+     "slot": "level",
+     "why": "Gibt 2 Punkte für den Skillbaum.",
+     "how": [
+      "Vorher alle drei Träume abschließen. Das Buch aufheben und benutzen."
+     ]
+    },
+    {
+     "id": "beast",
+     "kind": "task",
+     "title": "Besiege The Beast",
+     "slot": "bosses",
+     "why": "Geschafft: Damit ist die Kampagne vorbei und die Maps sind offen.",
+     "how": [
+      "Danach mit Doryani reden. Er gibt dir 2 Punkte und deinen ersten Waystone."
+     ],
+     "done_if": {
+      "endgame": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "maps",
+   "act": 99,
+   "title": "Deine ersten Maps",
+   "note": "Ein Waystone öffnet eine Map. Ab jetzt kostet ein Tod 10 % der Erfahrung eines Levels.",
+   "steps": [
+    {
+     "id": "map1",
+     "kind": "task",
+     "title": "Lauf deine erste Map",
+     "slot": "waystone",
+     "why": "Waystone in das Map Device legen und durchs Portal gehen. Ziel: alle besonderen Gegner besiegen.",
+     "how": [
+      "Nimm Tier 1 und lass den Waystone weiß oder blau: Jeder Mod kostet dich einen Versuch.",
+      "Strg+D auf den Waystone zeigt gefährliche Mods."
+     ],
+     "done_if": {
+      "maps": 1
+     }
+    },
+    {
+     "id": "resm",
+     "kind": "task",
+     "title": "Halte 75 % auf allen Resistenzen",
+     "slot": "schild",
+     "why": "Ab den Maps zieht das Spiel 60 % ab.",
+     "how": [
+      "Wenn ein neues Teil Resistenz kostet, gleich ein anderes mit Resistenz dazu suchen."
+     ],
+     "done_if": {
+      "res": 75
+     }
+    },
+    {
+     "id": "turm",
+     "kind": "task",
+     "title": "Lauf Maps bis zum ersten Turm",
+     "slot": "maps",
+     "why": "Der Turm deckt den Weg für die Atlas-Quest auf.",
+     "how": [
+      "Quest Legacy of the Precursors."
+     ],
+     "done_if": {
+      "maps": 8
+     }
+    },
+    {
+     "id": "tier",
+     "kind": "task",
+     "title": "Steigere das Tier, wenn du nicht stirbst",
+     "slot": "level",
+     "why": "Höhere Tiers bringen bessere Beute, aber stärkere Gegner.",
+     "how": [
+      "Drei gleiche Waystones lassen sich zu einem höheren verschmelzen."
+     ],
+     "done_if": {
+      "tier": 6
+     }
+    },
+    {
+     "id": "trial3",
+     "kind": "task",
+     "title": "Hol die Aufstiegspunkte 5 bis 8",
+     "slot": "ascendancy",
+     "why": "Die letzten beiden Prüfungen bringen noch einmal viel Stärke.",
+     "how": [
+      "Der Text am Schlüssel sagt, ob es Aufstiegspunkte gibt."
+     ]
+    }
+   ]
+  }
+ ],
+ "wissen": [
+  {
+   "title": "Welche Währung darf ich ausgeben?",
+   "points": [
+    "Gleich benutzen: Orb of Transmutation, Orb of Augmentation, Regal Orb, Artificer's Orb, Lesser Essences.",
+    "Lesser Jeweller's Orb: sofort auf den Hauptskill.",
+    "Aufheben: Exalted Orb, Chaos Orb, Divine Orb, Annulment, Fracturing Orb. Damit bezahlst du später andere Spieler.",
+    "Hängst du an einem Boss fest, darf auch mal ein Exalted Orb in ein gutes Teil.",
+    "Vaal Orb nie auf ein Teil, das du noch verbessern willst."
+   ]
+  },
+  {
+   "title": "Wie lese ich ein Item?",
+   "points": [
+    "Weiß hat keine Mods, Blau bis zu 2, Gelb bis zu 6. Orange ist einzigartig und hat feste Werte.",
+    "Die Farbe allein sagt nichts. Ein blaues Teil mit den richtigen Werten schlägt ein gelbes mit falschen.",
+    "Nahkampf und Bogen: Schaden pro Sekunde der Waffe zählt. Zauber: Zauberschaden und +Level.",
+    "Auf Rüstung zuerst Leben, dann Resistenzen."
+   ]
+  },
+  {
+   "title": "Ich sterbe ständig. Was tun?",
+   "points": [
+    "Resistenzen prüfen (Taste C). Unter dem Ziel oben in der Leiste ist zu wenig.",
+    "Life Flask erneuern: Alle paar Level gibt es beim Händler eine bessere Stufe.",
+    "Waffe älter als 8 bis 10 Level? Dann dauern Kämpfe zu lang.",
+    "Ausweichen, wenn der Boss ausholt, statt weiter anzugreifen.",
+    "Zwei Level in einer leichteren Zone holen ist völlig in Ordnung."
+   ]
+  },
+  {
+   "title": "Punkte falsch gesetzt?",
+   "points": [
+    "The Hooded One in Akt 1 nimmt Punkte gegen Gold zurück.",
+    "Früh kostet das wenig, auf hohem Level viel. Probier also am Anfang ruhig herum."
+   ]
+  },
+  {
+   "title": "Muss ich Geld ausgeben?",
+   "points": [
+    "Nein. Kampagne, alle Klassen und die Maps sind kostenlos, 4 Truhenfächer sind dabei.",
+    "Bleibst du länger dabei, hilft als Erstes ein Currency Stash Tab. Die gibt es regelmäßig im Angebot."
+   ]
+  },
+  {
+   "title": "Wie kaufe ich etwas von anderen Spielern?",
+   "points": [
+    "Auf der Trade-Seite nach „Instant Buyout“ filtern. Der Verkäufer muss nicht online sein.",
+    "Du zahlst den Preis und etwas Gold.",
+    "Vergleiche 5 ähnliche Angebote. In der Kampagne brauchst du das selten."
+   ]
+  }
+ ]
+}
