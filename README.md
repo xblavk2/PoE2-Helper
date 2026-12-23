@@ -6,13 +6,14 @@
 
 ![Roadmap with the next step and the item you checked last](docs/roadmap-en.png)
 
-## Download
+## Getting started
 
-1. Get **PoE2-Helfer-win-x64.zip** from the [latest release](../../releases/latest) and unpack it. Windows 10 or 11, nothing else to install.
-2. Start **PoE2-Helfer.exe**. The helper opens in your browser and asks a few short questions.
-3. Set the game to **English** and to **Windowed Fullscreen** (Options, Interface and Graphics).
+1. Install [Python 3.12 or newer](https://www.python.org/downloads/) on Windows 10 or 11. Nothing else is needed.
+2. On this page click **Code**, then **Download ZIP**, and unpack it.
+3. Double-click **start.bat**. The helper opens in your browser and asks a few short questions.
+4. Set the game to **English** and to **Windowed Fullscreen** (Options, Interface and Graphics).
 
-**Windows shows a warning?** The program is new and not signed, so SmartScreen doesn't know it yet. Click "More info", then "Run anyway". If Smart App Control is on in Windows 11, it may block unsigned programs completely; then [run it from source](#run-from-source). Every release is built by GitHub from the code you see here. You can check that with the checksum in `SHA256SUMS.txt` or with `gh attestation verify PoE2-Helfer-win-x64.zip --repo <owner>/<repo>`.
+A ready-made Windows version that doesn't need Python is in the works.
 
 ## What it does
 
@@ -43,13 +44,13 @@ The helper follows the rules in Grinding Gear Games' [developer documentation](h
 
 ## What it reads and sends
 
-Everything stays on your PC, in `%LOCALAPPDATA%\PoE2-Helfer`. There is no account, no tracking and no server of ours. The helper connects only to:
+Everything stays on your PC, in the folder `daten` next to the program. There is no account, no tracking and no server of ours. The helper connects only to:
 
 | Address | Why | When |
 |---|---|---|
 | `web.poecdn.com` | hourly exchange rates and league names | about twice a day, and hourly while you check currency |
 | `raw.githubusercontent.com` | look for new game data; tree icons once | at start; loading only after your click |
-| `api.github.com` | is there a new version? | once a day, can be turned off |
+| `api.github.com` | is there a new version? | once a day in the ready-made version, can be turned off |
 | the build site you paste a link from | your import | only when you import |
 
 The page in your browser is served from your own PC (`127.0.0.1`) and loads nothing from the internet.
@@ -64,9 +65,7 @@ The page in your browser is served from your own PC (`127.0.0.1`) and loads noth
 
 **Something is wrong or missing?** Please [open an issue](../../issues/new/choose). German and English are both fine.
 
-## Run from source
-
-You need [Python 3.12 or newer](https://www.python.org/downloads/), nothing else. Download the code and start `start.bat`, or run `python app.py`. Your data is then in the folder `daten` next to it.
+## Contributing
 
 Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
